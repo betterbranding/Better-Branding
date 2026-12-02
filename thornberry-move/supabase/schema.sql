@@ -140,3 +140,6 @@ create policy "household only" on public.move_house_photos for all to authentica
 drop policy if exists "household only" on public.move_fits;
 create policy "household only" on public.move_fits for all to authenticated
   using (public.move_is_allowed()) with check (public.move_is_allowed());
+
+-- To-Do "For" tag: '', 'Greg', 'Keri' or 'Both'.
+alter table public.move_tasks add column if not exists assignee text not null default '';

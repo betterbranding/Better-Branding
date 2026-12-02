@@ -5,6 +5,7 @@ export interface Task {
   due: string | null;
   done: number;
   notes: string;
+  assignee: string;
 }
 
 export interface BudgetLine {
@@ -93,6 +94,9 @@ export interface Actions {
 }
 
 export type Tab = 'checklist' | 'budget' | 'items' | 'furniture' | 'rooms';
+
+/** Who a to-do is for. Empty string = anyone. */
+export const ASSIGNEES = ['Greg', 'Keri', 'Both'];
 
 export const PHASES = ['4+ weeks out', '2–3 weeks out', 'Final week', 'Moving day', 'After the move'];
 export const BUDGET_CATEGORIES = ['Moving', 'Home', 'Utilities', 'Furniture & Decor', 'Other'];
