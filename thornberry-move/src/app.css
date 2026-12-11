@@ -28,15 +28,19 @@ button:focus-visible { outline: 2px solid var(--ink, #333); outline-offset: 2px;
 textarea { resize: vertical; }
 
 
-/* ---------- Thornberry Move: red & white, Helvetica ---------- */
+/* ---------- Thornberry Move: Christmas — phthalo green & maroon, Helvetica ---------- */
 :root {
-  --red: #cc0000;
-  --red-dark: #a30000;
-  --red-tint: #fbe5e5;
+  --green: #123524;
+  --green-dark: #0a2016;
+  --green-tint: #e7efe9;
+  --green-soft: #a9c2b3;
+  --maroon: #7b1e2a;
+  --maroon-dark: #5e141e;
+  --maroon-tint: #f5e7e9;
   --ink: #333333;
   --ink-soft: #6f6f6f;
   --line: #e6e6e6;
-  --bg: #f7f7f7;
+  --bg: #f8f7f3;
   --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
@@ -69,7 +73,8 @@ textarea {
   z-index: 20;
 }
 .tm-header {
-  background: var(--red);
+  background: var(--green);
+  border-bottom: 3px solid var(--maroon);
   color: #fff;
   padding: 18px 20px 16px;
 }
@@ -152,8 +157,8 @@ textarea {
   color: var(--ink-soft);
 }
 .tm-tab.is-active {
-  color: var(--red);
-  border-bottom-color: var(--red);
+  color: var(--green);
+  border-bottom-color: var(--green);
 }
 
 /* Page */
@@ -186,14 +191,14 @@ textarea {
   white-space: nowrap;
 }
 .tm-chip.is-active {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--green);
+  border-color: var(--green);
   color: #fff;
   font-weight: 700;
 }
 .tm-banner {
-  background: var(--red-tint);
-  color: var(--red-dark);
+  background: var(--maroon-tint);
+  color: var(--maroon-dark);
   font-size: 14px;
   font-weight: 700;
   padding: 10px 14px;
@@ -285,14 +290,14 @@ textarea {
   white-space: nowrap;
 }
 .tm-due.is-late {
-  color: var(--red);
+  color: var(--maroon);
   font-weight: 700;
 }
 .tm-tag {
   font-size: 11px;
   font-weight: 700;
-  color: var(--red);
-  background: var(--red-tint);
+  color: var(--maroon);
+  background: var(--maroon-tint);
   padding: 2px 7px;
   border-radius: 4px;
   text-decoration: none;
@@ -302,7 +307,7 @@ textarea {
   background: var(--ink);
 }
 .tm-red {
-  color: var(--red);
+  color: var(--maroon);
 }
 .tm-muted-icon {
   opacity: 0.45;
@@ -324,11 +329,11 @@ textarea {
   transition: all 0.15s;
 }
 .tm-check:hover {
-  border-color: var(--red);
+  border-color: var(--green);
 }
 .tm-check.is-checked {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--green);
+  border-color: var(--green);
 }
 
 /* Budget summary */
@@ -356,7 +361,7 @@ textarea {
   font-size: 28px;
   font-weight: 700;
   border: none;
-  border-bottom: 2px solid var(--red);
+  border-bottom: 2px solid var(--green);
   outline: none;
   width: 180px;
   padding: 2px 0;
@@ -376,10 +381,10 @@ textarea {
   transition: width 0.3s ease;
 }
 .tm-bar-planned {
-  background: #f2b3b3;
+  background: var(--green-soft);
 }
 .tm-bar-spent {
-  background: var(--red);
+  background: var(--green);
 }
 .tm-stats,
 .tm-mini-summary {
@@ -412,10 +417,10 @@ textarea {
   display: inline-block;
 }
 .tm-dot-red {
-  background: var(--red);
+  background: var(--maroon);
 }
 .tm-dot-pink {
-  background: #f2b3b3;
+  background: var(--green-soft);
 }
 
 /* Floating add button */
@@ -428,18 +433,18 @@ textarea {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: var(--red);
+  background: var(--maroon);
   color: #fff;
   font-weight: 700;
   font-size: 15px;
   padding: 13px 22px;
   border-radius: 99px;
-  box-shadow: 0 6px 18px rgba(204, 0, 0, 0.35);
+  box-shadow: 0 6px 18px rgba(94, 20, 30, 0.35);
   cursor: pointer;
   transition: background 0.15s;
 }
 .tm-fab:hover {
-  background: var(--red-dark);
+  background: var(--maroon-dark);
 }
 
 /* Bottom sheet */
@@ -554,7 +559,7 @@ textarea {
   transition: transform 0.15s;
 }
 .tm-switch:checked {
-  background: var(--red);
+  background: var(--green);
 }
 .tm-switch:checked::after {
   transform: translateX(18px);
@@ -571,14 +576,14 @@ textarea {
   transition: background 0.15s;
 }
 .tm-btn-red {
-  background: var(--red);
+  background: var(--green);
   color: #fff;
 }
 .tm-btn-red:hover {
-  background: var(--red-dark);
+  background: var(--green-dark);
 }
 .tm-btn-red:disabled {
-  background: #e6a3a3;
+  background: #8fa898;
   cursor: not-allowed;
 }
 .tm-btn-ghost {
@@ -598,12 +603,12 @@ textarea {
   gap: 16px;
   align-items: center;
   justify-content: center;
-  background: var(--red);
+  background: var(--green);
   color: #fff;
 }
 .tm-loading .tm-btn-red {
   background: #fff;
-  color: var(--red);
+  color: var(--green);
   flex: none;
   padding: 0 24px;
 }
@@ -685,7 +690,7 @@ textarea {
   margin-top: 14px;
   font-size: 28px;
   font-weight: 700;
-  color: var(--red);
+  color: var(--green);
   letter-spacing: -0.5px;
 }
 .tm-login-sub {
@@ -760,10 +765,10 @@ textarea {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  color: var(--red);
+  color: var(--green);
 }
 .tm-link-btn:hover {
-  background: var(--red-tint);
+  background: var(--green-tint);
 }
 .tm-photo-pick {
   width: 100%;
@@ -792,8 +797,8 @@ textarea {
   background: #fff;
 }
 .tm-photo-pick:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--green);
+  color: var(--green);
 }
 .tm-input-icon {
   position: relative;
@@ -816,15 +821,15 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1.5px solid var(--red);
+  border: 1.5px solid var(--green);
   border-radius: 8px;
-  background: var(--red-tint);
-  color: var(--red);
+  background: var(--green-tint);
+  color: var(--green);
   font-size: 15px;
   font-weight: 700;
 }
 .tm-ai-btn:hover:not(:disabled) {
-  background: #f7d4d4;
+  background: #d6e4da;
 }
 .tm-ai-btn:disabled {
   opacity: 0.55;
@@ -834,12 +839,12 @@ textarea {
   width: 18px;
   height: 18px;
   border-width: 2.5px;
-  border-color: rgba(204, 0, 0, 0.25);
-  border-top-color: var(--red);
+  border-color: rgba(18, 53, 36, 0.25);
+  border-top-color: var(--green);
 }
 .tm-ai-result {
   border: 1px solid var(--line);
-  border-left: 4px solid var(--red);
+  border-left: 4px solid var(--green);
   border-radius: 8px;
   padding: 12px 14px;
   background: #fff;
@@ -861,7 +866,7 @@ textarea {
   gap: 12px;
 }
 .tm-ai-result a {
-  color: var(--red);
+  color: var(--green);
   font-weight: 700;
   text-decoration: underline;
   overflow: hidden;
@@ -889,8 +894,8 @@ textarea {
   margin-top: 4px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--red);
-  background: var(--red-tint);
+  color: var(--maroon);
+  background: var(--maroon-tint);
   padding: 2px 7px;
   border-radius: 4px;
 }
@@ -903,8 +908,8 @@ textarea {
   color: var(--ink-soft);
 }
 .tm-icon-btn-danger:hover {
-  color: var(--red);
-  background: var(--red-tint);
+  color: var(--maroon);
+  background: var(--maroon-tint);
 }
 .tm-row-sub .tm-due {
   font-size: inherit;
@@ -924,12 +929,12 @@ textarea {
   padding: 0 8px;
 }
 .tm-ai-btn.tm-ai-btn-solid {
-  background: var(--red);
+  background: var(--green);
   color: #fff;
-  border-color: var(--red);
+  border-color: var(--green);
 }
 .tm-ai-btn.tm-ai-btn-solid:hover:not(:disabled) {
-  background: var(--red-dark);
+  background: var(--green-dark);
 }
 .tm-offer-price {
   flex: none;
@@ -940,7 +945,7 @@ textarea {
 .tm-offer-price small {
   font-size: 11px;
   font-weight: 700;
-  color: var(--red);
+  color: var(--maroon);
 }
 
 .tm-spinner.tm-spinner-sm.tm-spinner-light {
@@ -953,7 +958,7 @@ textarea {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--green);
 }
 
 /* ---------- Rooms & virtual fit ---------- */
@@ -967,7 +972,7 @@ textarea {
   gap: 10px;
   align-items: flex-start;
   padding: 12px 14px;
-  color: var(--red);
+  color: var(--green);
 }
 .tm-rooms-intro p {
   color: var(--ink);
@@ -1028,7 +1033,7 @@ textarea {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: var(--red);
+  background: var(--maroon);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -1059,7 +1064,7 @@ textarea {
   justify-content: center;
   gap: 8px;
   color: #fff;
-  background: rgba(204, 0, 0, 0.72);
+  background: rgba(18, 53, 36, 0.78);
   text-align: center;
   padding: 0 20px;
 }
@@ -1112,7 +1117,7 @@ textarea {
   border: 2px solid transparent;
 }
 .tm-strip-item.is-active img {
-  border-color: var(--red);
+  border-color: var(--green);
 }
 .tm-strip-item small,
 .tm-piece small {
@@ -1145,11 +1150,11 @@ textarea {
   object-fit: contain;
 }
 .tm-piece.is-active .tm-piece-img {
-  border-color: var(--red);
-  box-shadow: 0 0 0 1px var(--red);
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
 }
 .tm-piece.is-active small {
-  color: var(--red);
+  color: var(--green);
   font-weight: 700;
 }
 .tm-btn:disabled {
@@ -1177,12 +1182,12 @@ textarea {
 }
 .tm-who-greg {
   color: #fff;
-  background: var(--red);
+  background: var(--green);
 }
 .tm-who-keri {
-  color: var(--red);
+  color: var(--maroon);
   background: #fff;
-  box-shadow: inset 0 0 0 1px var(--red);
+  box-shadow: inset 0 0 0 1px var(--maroon);
 }
 .tm-who-both {
   color: #fff;
@@ -1204,7 +1209,7 @@ textarea {
   border-left: 0;
 }
 .tm-seg-btn.is-active {
-  background: var(--red);
+  background: var(--green);
   color: #fff;
   font-weight: 700;
 }

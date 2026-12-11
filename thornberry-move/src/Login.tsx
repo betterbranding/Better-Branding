@@ -18,7 +18,7 @@ export const Login: React.FC<{
 }> = ({ onGoogle, denied, onSignOut, message }) => (
   <div className="tm-login">
     <div className="tm-login-card">
-      <MovingBox size={64} face="#cc0000" line="#fff" />
+      <MovingBox size={64} face="#123524" line="#fff" />
       <h1>Thornberry Move</h1>
       <p className="tm-login-sub">9008 Thornberry Dr · North Richland Hills, TX</p>
       {denied ? (

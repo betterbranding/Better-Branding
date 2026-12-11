@@ -95,7 +95,7 @@ export const Fab: React.FC<{ label: string; onClick: () => void; icon: React.Rea
 export const MovingBox: React.FC<{ size?: number; face?: string; line?: string }> = ({
   size = 34,
   face = '#fff',
-  line = '#cc0000',
+  line = '#123524',
 }) => (
   <svg width={size} height={size} viewBox="0 0 34 34" aria-hidden="true">
     <g strokeLinejoin="round" strokeLinecap="round">
