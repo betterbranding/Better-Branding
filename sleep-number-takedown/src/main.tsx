@@ -69,7 +69,7 @@ function App() {
   return (
     <div className="ap-wrap">
       <header style={{ marginBottom: 8 }}>
-        <div className="ap-eyebrow">Moving Guide</div>
+        <div className="ap-eyebrow">Solomon Moving Guide</div>
         <h1 className="ap-title">Sleep Number takedown.</h1>
         <p className="ap-sub">
           {BED.model}. {BED.size}. {BED.base}.
