@@ -91,3 +91,26 @@ body, button, input, a {
   .ap-panel { padding: 20px; }
   .ap-phase-head { padding: 18px 20px; }
 }
+
+/* 3D step viewer */
+.ap-3d-btn { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 11px; margin-top: 8px; border-radius: 999px; background: #fff; color: var(--ink); border: 1px solid var(--line); font-size: 12px; font-weight: 600; cursor: pointer; transition: border-color .2s, color .2s; }
+.ap-3d-btn:hover { border-color: var(--accent); color: var(--accent); }
+.ap-modal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.42); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 16px; animation: apfade .2s ease; }
+.ap-modal { background: #fff; width: 100%; max-width: 920px; max-height: calc(100vh - 32px); overflow: auto; border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.28); animation: aprise .28s cubic-bezier(.2,.8,.2,1); }
+.ap-stage { position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 280px; background: var(--panel); overflow: hidden; cursor: grab; touch-action: none; }
+.ap-stage:active { cursor: grabbing; }
+.ap-stage canvas { display: block; width: 100% !important; height: 100% !important; }
+.ap-3d-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.ap-3d-label { position: absolute; left: 0; top: 0; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.18); letter-spacing: -0.01em; will-change: transform; }
+.ap-3d-label.warn { background: var(--accent); }
+.ap-stage-controls { position: absolute; right: 14px; bottom: 14px; display: flex; gap: 8px; z-index: 3; }
+.ap-stage-hint { position: absolute; left: 16px; bottom: 18px; font-size: 12px; color: var(--ink-3); z-index: 3; pointer-events: none; }
+.ap-icon-btn { width: 36px; height: 36px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: var(--panel); color: var(--ink); border: 0; cursor: pointer; flex-shrink: 0; }
+.ap-glass { background: rgba(255,255,255,.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+@keyframes apfade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aprise { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 600px) {
+  .ap-modal-bg { padding: 0; align-items: flex-end; }
+  .ap-modal { border-radius: 24px 24px 0 0; max-height: 96vh; }
+  .ap-stage { aspect-ratio: 1 / 1; }
+}

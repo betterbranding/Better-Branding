@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import "./base.css";
 import "./styles.css";
 import { createRoot } from 'react-dom/client';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Box } from 'lucide-react';
 import { BED, PHASES, VIDEOS, GUIDE_LINKS, LEVELS, VERDICT, Level } from './data';
 import { VideoCard } from './components/VideoCard';
 import { PhaseCard } from './components/PhaseCard';
+import { StepViewer, ViewerItem } from './components/StepViewer';
 import { loadChecks, saveCheck, clearChecks } from './storage';
 
 type View = 'must' | 'smart' | 'all';
@@ -20,6 +21,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [done, setDone] = useState<Record<string, boolean>>({});
   const [view, setView] = useState<View>('must');
+  const [viewer, setViewer] = useState<number | null>(null);
 
   useEffect(() => {
     loadChecks()
@@ -32,6 +34,11 @@ function App() {
   const all = PHASES.flatMap((p) => visible(p.steps));
   const completed = all.filter((s) => done[s.id]).length;
   const pct = all.length ? Math.round((completed / all.length) * 100) : 0;
+  const items: ViewerItem[] = PHASES.flatMap((p) => visible(p.steps).map((step) => ({ step, phase: p.title })));
+  const openViewer = (id: string) => {
+    const i = items.findIndex((it) => it.step.id === id);
+    if (i >= 0) setViewer(i);
+  };
 
   const toggle = (id: string) => {
     const next = !done[id];
@@ -126,12 +133,17 @@ function App() {
 
       <VideoCard videos={VIDEOS} />
 
-      <div className="ap-h2" style={{ marginTop: 12, fontSize: 28 }}>
-        The steps.
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 12 }}>
+        <div className="ap-h2" style={{ fontSize: 28 }}>
+          The steps.
+        </div>
+        <button className="ap-btn ap-btn-dark" onClick={() => setViewer(0)} disabled={items.length === 0}>
+          <Box size={15} /> Walk through in 3D
+        </button>
       </div>
 
       {PHASES.map((phase, i) => (
-        <PhaseCard key={phase.id} index={i} phase={phase} steps={visible(phase.steps)} done={done} onToggle={toggle} />
+        <PhaseCard key={phase.id} index={i} phase={phase} steps={visible(phase.steps)} done={done} onToggle={toggle} onView={openViewer} />
       ))}
 
       <footer style={{ borderTop: '1px solid var(--line)', paddingTop: 20, marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: '8px 20px' }}>
@@ -141,6 +153,10 @@ function App() {
           </a>
         ))}
       </footer>
+
+      {viewer !== null && items.length > 0 && (
+        <StepViewer items={items} index={viewer} setIndex={setViewer} done={done} onToggle={toggle} onClose={() => setViewer(null)} />
+      )}
     </div>
   );
 }

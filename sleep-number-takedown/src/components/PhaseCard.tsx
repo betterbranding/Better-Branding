@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, AlertTriangle, Check } from 'lucide-react';
+import { ChevronDown, AlertTriangle, Check, Box } from 'lucide-react';
 import { Phase, Step, LEVELS } from '../data';
 
 interface Props {
@@ -8,9 +8,10 @@ interface Props {
   steps: Step[];
   done: Record<string, boolean>;
   onToggle: (id: string) => void;
+  onView: (id: string) => void;
 }
 
-export const PhaseCard: React.FC<Props> = ({ index, phase, steps, done, onToggle }) => {
+export const PhaseCard: React.FC<Props> = ({ index, phase, steps, done, onToggle, onView }) => {
   const count = steps.filter((s) => done[s.id]).length;
   const complete = steps.length > 0 && count === steps.length;
   const [open, setOpen] = useState(true);
@@ -56,6 +57,17 @@ export const PhaseCard: React.FC<Props> = ({ index, phase, steps, done, onToggle
                       {s.why}
                     </div>
                   )}
+                  <button
+                    className="ap-3d-btn"
+                    style={{ marginLeft: s.warn ? 23 : 0 }}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onView(s.id);
+                    }}
+                  >
+                    <Box size={12} /> View in 3D
+                  </button>
                 </div>
               </label>
             </React.Fragment>
