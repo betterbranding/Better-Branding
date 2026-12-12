@@ -1,0 +1,91 @@
+/* Apple-style monochrome theme */
+:root {
+  --ink: #1d1d1f;
+  --ink-2: #6e6e73;
+  --ink-3: #86868b;
+  --line: #d2d2d7;
+  --panel: #f5f5f7;
+  --track: #e8e8ed;
+}
+
+html, body {
+  background: #ffffff !important;
+  color: var(--ink);
+}
+
+body, button, input, a {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+.ap-wrap { max-width: 680px; margin: 0 auto; padding: 40px 20px 56px; display: flex; flex-direction: column; gap: 20px; }
+
+.ap-eyebrow { font-size: 13px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; }
+.ap-title { font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; color: var(--ink); margin-top: 6px; }
+.ap-sub { font-size: 19px; line-height: 1.4; color: var(--ink-2); margin-top: 10px; letter-spacing: -0.015em; }
+
+.ap-chip { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--panel); color: var(--ink); font-size: 13px; font-weight: 500; }
+
+.ap-panel { background: var(--panel); border-radius: 24px; padding: 24px; }
+.ap-panel-tight { background: var(--panel); border-radius: 24px; overflow: hidden; }
+.ap-h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
+.ap-body { font-size: 15px; line-height: 1.5; color: var(--ink); }
+.ap-muted { color: var(--ink-2); }
+.ap-small { font-size: 13px; line-height: 1.45; }
+
+/* Progress */
+.ap-track { height: 4px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.ap-fill { height: 100%; background: var(--ink); border-radius: 999px; transition: width .4s cubic-bezier(.2,.8,.2,1); }
+.ap-stat { font-size: 56px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+
+/* Segmented control */
+.ap-seg { display: flex; background: var(--track); border-radius: 999px; padding: 3px; }
+.ap-seg button { flex: 1; height: 34px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink); background: transparent; border: 0; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+.ap-seg button.on { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04); font-weight: 600; }
+
+/* Buttons / links */
+.ap-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 500; border: 0; cursor: pointer; transition: opacity .2s, background .2s; }
+.ap-btn-dark { background: var(--ink); color: #fff; }
+.ap-btn-light { background: var(--panel); color: var(--ink); }
+.ap-btn:disabled { opacity: .35; cursor: default; }
+.ap-link { color: var(--ink); font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+.ap-link:hover { text-decoration: underline; }
+
+/* Tags */
+.ap-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
+.ap-tag-must { background: var(--ink); color: #fff; }
+.ap-tag-smart { border: 1px solid var(--ink); color: var(--ink); }
+.ap-tag-skip { border: 1px solid var(--line); color: var(--ink-3); }
+
+/* Phase */
+.ap-phase-head { display: flex; align-items: center; gap: 14px; padding: 20px 24px; width: 100%; text-align: left; background: transparent; border: 0; cursor: pointer; }
+.ap-num { width: 32px; height: 32px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #fff; color: var(--ink); flex-shrink: 0; }
+.ap-num.done { background: var(--ink); color: #fff; }
+.ap-steps { padding: 0 12px 12px; display: flex; flex-direction: column; }
+.ap-step { display: flex; gap: 14px; align-items: flex-start; padding: 14px 12px; border-radius: 16px; cursor: pointer; transition: background .15s; }
+.ap-step:hover { background: rgba(0,0,0,.035); }
+.ap-step + .ap-step { border-top: 0; }
+.ap-divider { height: 1px; background: var(--line); margin: 0 12px; opacity: .6; }
+
+/* Round checkbox */
+.ap-check { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid var(--ink-3); background: #fff; flex-shrink: 0; margin-top: 1px; cursor: pointer; position: relative; transition: all .15s; }
+.ap-check:checked { background: var(--ink); border-color: var(--ink); }
+.ap-check:checked::after { content: ""; position: absolute; left: 7px; top: 3px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* Video */
+.ap-video { width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+.ap-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-pill { height: 32px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 500; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink); transition: background .2s, color .2s; }
+.ap-pill.on { background: var(--ink); color: #fff; }
+
+.ap-spinner { width: 28px; height: 28px; border-radius: 999px; border: 2.5px solid var(--track); border-top-color: var(--ink); animation: apspin .8s linear infinite; }
+@keyframes apspin { to { transform: rotate(360deg); } }
+
+@media (max-width: 520px) {
+  .ap-wrap { padding-top: 28px; }
+  .ap-title { font-size: 34px; }
+  .ap-sub { font-size: 17px; }
+  .ap-panel { padding: 20px; }
+  .ap-phase-head { padding: 18px 20px; }
+}
